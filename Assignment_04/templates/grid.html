@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block mainbody %}
+
+<table border="1">
+
+    {% for row in range(rowcount) %}
+        <tr>
+            {% for col in range(colcount) %}
+                <td>
+                    {% include "snippet.html" %}
+                </td>
+            {% endfor %}
+        </tr>
+    {% endfor %}
+</table>
+
+
+<div id="second_timer">Seconds: 0</div>
+
+
+<div
+    hx-post="/keypress"
+    hx-trigger="keyup[key=='ArrowLeft' || key=='ArrowRight'] from:body"
+    hx-vals="js:{ keyPressed: event.key }"
+    hx-target="#key-display" >
+
+    <div id="key-display">
+        Press either left or right arrow...
+    </div>
+
+</div>
+
+<div
+    id="dropped_block"
+    hx-post="/drop_block"
+    hx-trigger="every 400ms"
+    hx-swap="none">
+</div>
+
+{% endblock %}

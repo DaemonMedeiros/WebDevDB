@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block mainbody %}
+    <h1>Login</h1>
+
+    <form method="POST" action="/play">
+
+        <p>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+        </p>
+
+        <p>
+            <label for="rows">Number of rows:</label>
+            <input type="number" id="rows" name="rows" value="8" min="2" max="40" required>
+        </p>
+
+        <p>
+            <label for="cols">Number of columns:</label>
+            <input type="number" id="cols" name="cols" value="5" min="2" max="40" required>
+        </p>
+
+        <input type="submit" value="Start">
+
+    </form>
+{% endblock %}

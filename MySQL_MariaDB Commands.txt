@@ -1,5 +1,85 @@
-* Command Prompt MariaDB login as user
 * MySQL Client MariaDB login as root user (use this to create a separate user)
+* Command Prompt MariaDB login as user
+
+python libraries used:
+
+flask
+htmx
+mycli
+ruff
+
+Password for MariaDB root user: setucarlow
+
+#################################################
+Create the database, create the user to manage it
+#################################################
+Login to MariaDB as root user
+-----------------------------
+1. Select MySQL Client (MariaDB 13.1 (x64)) shortcut to login as root user to create a new user
+2. Enter root user password - setucarlow
+
+Create a database and a user to manage it
+-----------------------------------------
+3. Enter command | create database tetrisDB;
+4. Enter command | grant all privileges on tetrisDB.* to 'gamesuser'@'localhost' identified by 'gamespasswd';
+5. Enter command | quit
+6. Close MySQL Client (MariaDB 13.1 (x64))
+
+######################################
+Access the database with MariaDB/MySQL
+######################################
+Login as gamesuser
+------------------
+1. Launch Command Prompt (MariaDB 13.1 (x64)) shortcut
+2. Enter command | mysql -u gamesuser -p tetrisDB
+3. Enter gamesuser password | gamespasswd
+
+##############################
+Access the database with mycli
+##############################
+Login as gamesuser
+------------------
+1. Enter command 	| Scripts\activate
+2. Enter command 	| mycli -u gamesuser
+3. Enter password 	| gamespasswd
+4. Enter command	| use tetrisDB;
+
+##################################
+Create the tables for the database
+##################################
+10. Enter command | create table players (player_id int primary key auto_increment, player_name varchar(32) not null, player_handle varchar(16) not null unique );
+
+11. Enter command | create table scores (player_id int not null, player_score int not null, time_elapsed int not null );
+
+
+
+Common Commands
+---------------
+show tables; 		- Lists the tables in the database.
+describe <table name>; 	- Provides detailed information about the types of data contained in each table
+update <table name> set <data name> where <data name> = "<value>"; - Change specific data in a table
+quit			- log out/exit
+
+
+Add Player
+----------
+insert into <players>
+	-> (player_name, player_handle)
+	-> values
+	-> ("<Name>", "<Handle>");
+
+Add Score
+---------
+insert into <scores>
+	-> (player_id, player_score, time_elapsed)
+	-> values
+	-> (<player_id>, <player_score>, <time_elapsed>);
+
+
+
+
+
+
 
 gamesuser
 gamespassword
@@ -20,18 +100,6 @@ grant all on <database name>.* to '<user name>'@'localhost' identified by '<pass
 
 * Log in to a database as a user with a password
 mysql -u <user name> -p <database name>
-
-* Table examples schema (database table names and structures)
-DB      Name        Type           Size
---	----	    ----	   ----
-scores:
-	player_id - integer
-	score	  - integer
-
-players:
-	id     	  - integer auto-increment primary key (index)
-	name   	  - varchar - 32 (varchar is short for variable characters)
-        handle 	  - alphanumeric - 16
 
 * Create a new table and specify data using schema above for as example
 create table <table name> ( <press enter to begin>

@@ -1,0 +1,9 @@
+players:
+	player_id	- integer auto increment primary key
+	player_name	- alphanumeric - 32
+	player_handle	- aplhanumeric - 16 - unique
+
+scores:
+	player_id	- integer - links to the 'player_id' field in the player's table
+	player_score	- integer
+	time_elapsed	- integer (seconds)
